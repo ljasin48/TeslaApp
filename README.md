@@ -31,6 +31,17 @@ Until Tesla sign-in succeeds, the app and widget show labeled sample data for tw
 
 TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.
 
+The public key Tesla downloads during partner registration is:
+
+```
+-----BEGIN PUBLIC KEY-----
+MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEM8vomDX2+TjjauIXayXz9ASIuFBE
+xbRLk8LdpfJ+CvVDidzaMrTvAq93aMHwaxBmuX09s8FKAh385NqvdqVebA==
+-----END PUBLIC KEY-----
+```
+
+In the app, Settings only needs **Sign in with Tesla**.
+
 Vehicle commands such as lock and climate are not in this first slice.
 
 ## Install on a device

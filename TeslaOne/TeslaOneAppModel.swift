@@ -6,8 +6,6 @@ final class TeslaOneAppModel: ObservableObject {
     @Published var snapshot: TeslaOneSnapshot
     @Published var isRefreshing = false
     @Published var isSigningIn = false
-    @Published var tokenDraft = ""
-    @Published var publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
     @Published var region: TeslaRegion
     @Published var isConnected: Bool
     @Published var signInSession: TeslaOAuthSession?
@@ -18,7 +16,6 @@ final class TeslaOneAppModel: ObservableObject {
         snapshot = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
         region = TeslaCredentials.region
         isConnected = TeslaCredentials.isConnected
-        publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
     }
 
     func refresh() async {
@@ -63,16 +60,6 @@ final class TeslaOneAppModel: ObservableObject {
             authMessage = error.localizedDescription
         }
         isSigningIn = false
-    }
-
-    func saveConnection() async {
-        TeslaCredentials.region = region
-        TeslaCredentials.accessToken = tokenDraft
-        TeslaCredentials.refreshToken = nil
-        TeslaCredentials.expiresAt = nil
-        tokenDraft = ""
-        isConnected = TeslaCredentials.isConnected
-        await refresh()
     }
 
     func disconnect() async {

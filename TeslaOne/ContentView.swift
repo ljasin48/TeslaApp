@@ -180,35 +180,6 @@ struct SettingsView: View {
                     }
                 }
             }
-            Section("Public key") {
-                Text("TeslaOne hosts its public key at this address. On the Tesla developer app, set Allowed Origin to https://ljasin48.github.io.")
-                Text(TeslaOneConfig.publicKeyURL.absoluteString)
-                    .font(.footnote.monospaced())
-                    .textSelection(.enabled)
-                Text(model.publicKeyPEM)
-                    .font(.footnote.monospaced())
-                    .textSelection(.enabled)
-            }
-            Section("Redirect URI") {
-                Text(TeslaOneConfig.redirectURI)
-                    .font(.footnote.monospaced())
-                    .textSelection(.enabled)
-                Text("Add this exact URI to Allowed Redirect URI(s) on the Tesla developer app. Keep the Home Assistant URI if you still use that integration.")
-            }
-            Section("How live data works") {
-                Text("TeslaOne reads your cars and solar through Tesla’s Fleet API. A personal developer account includes a $10 monthly credit. The app does not wake a sleeping car just to refresh the widget.")
-                Text("Tap Sign in with Tesla and approve access on Tesla’s page. Tokens stay in the Keychain on this iPhone and refresh automatically.")
-            }
-            Section("Widget") {
-                Text("Add the TeslaOne widget and choose Large. On iOS 27 you can also use the extra-large portrait size. The widget shows both cars and solar together.")
-            }
-            Section("Manual token") {
-                SecureField("Fleet API access token", text: $model.tokenDraft)
-                Button("Save and refresh") {
-                    Task { await model.saveConnection() }
-                }
-                .disabled(model.tokenDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-            }
         }
         .navigationTitle("Settings")
         .sheet(item: Binding(
