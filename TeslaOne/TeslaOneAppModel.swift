@@ -7,8 +7,6 @@ final class TeslaOneAppModel: ObservableObject {
     @Published var isRefreshing = false
     @Published var isSigningIn = false
     @Published var tokenDraft = ""
-    @Published var clientIDDraft = TeslaCredentials.clientID ?? ""
-    @Published var clientSecretDraft = TeslaCredentials.clientSecret ?? ""
     @Published var publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
     @Published var region: TeslaRegion
     @Published var isConnected: Bool
@@ -16,15 +14,11 @@ final class TeslaOneAppModel: ObservableObject {
     @Published var authMessage: String?
 
     init() {
+        TeslaCredentials.prepare()
         snapshot = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
         region = TeslaCredentials.region
         isConnected = TeslaCredentials.isConnected
         publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
-    }
-
-    var hasAppCredentials: Bool {
-        !clientIDDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-            && !clientSecretDraft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     func refresh() async {
@@ -34,15 +28,9 @@ final class TeslaOneAppModel: ObservableObject {
         isRefreshing = false
     }
 
-    func saveAppCredentials() {
-        TeslaCredentials.region = region
-        TeslaCredentials.clientID = clientIDDraft
-        TeslaCredentials.clientSecret = clientSecretDraft
-        authMessage = nil
-    }
-
     func startSignIn() {
-        saveAppCredentials()
+        TeslaCredentials.prepare()
+        TeslaCredentials.region = region
         do {
             signInSession = try TeslaOAuth.startSession()
             authMessage = nil
@@ -95,7 +83,8 @@ final class TeslaOneAppModel: ObservableObject {
     }
 
     func registerPartner() async {
-        saveAppCredentials()
+        TeslaCredentials.prepare()
+        TeslaCredentials.region = region
         do {
             try await TeslaOAuth.registerPartner(region: region)
             authMessage = "Tesla partner registration succeeded."

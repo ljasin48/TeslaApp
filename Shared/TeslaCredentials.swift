@@ -27,12 +27,18 @@ enum TeslaCredentials {
     }
 
     static var clientID: String? {
-        get { nonempty(KeychainStore.get(account: TeslaOneConfig.clientIDAccount)) }
+        get {
+            importBundledAppCredentialsIfNeeded()
+            return nonempty(KeychainStore.get(account: TeslaOneConfig.clientIDAccount))
+        }
         set { store(newValue, account: TeslaOneConfig.clientIDAccount) }
     }
 
     static var clientSecret: String? {
-        get { nonempty(KeychainStore.get(account: TeslaOneConfig.clientSecretAccount)) }
+        get {
+            importBundledAppCredentialsIfNeeded()
+            return nonempty(KeychainStore.get(account: TeslaOneConfig.clientSecretAccount))
+        }
         set { store(newValue, account: TeslaOneConfig.clientSecretAccount) }
     }
 
@@ -54,7 +60,14 @@ enum TeslaCredentials {
         }
     }
 
-    static var hasAppCredentials: Bool { clientID != nil && clientSecret != nil }
+    static var hasAppCredentials: Bool {
+        importBundledAppCredentialsIfNeeded()
+        return clientID != nil && clientSecret != nil
+    }
+
+    static func prepare() {
+        importBundledAppCredentialsIfNeeded()
+    }
 
     static var isConnected: Bool { accessToken != nil || refreshToken != nil }
 
@@ -80,6 +93,20 @@ enum TeslaCredentials {
 
     static func clear() {
         clearSession()
+    }
+
+    private static func importBundledAppCredentialsIfNeeded() {
+        let storedID = nonempty(KeychainStore.get(account: TeslaOneConfig.clientIDAccount))
+        let storedSecret = nonempty(KeychainStore.get(account: TeslaOneConfig.clientSecretAccount))
+        if storedID != nil && storedSecret != nil { return }
+        guard let url = Bundle.main.url(forResource: "tesla-oauth", withExtension: "plist"),
+              let values = NSDictionary(contentsOf: url) as? [String: String] else { return }
+        if storedID == nil {
+            clientID = values["clientID"]
+        }
+        if storedSecret == nil {
+            clientSecret = values["clientSecret"]
+        }
     }
 
     private static func nonempty(_ value: String?) -> String? {

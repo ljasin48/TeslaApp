@@ -27,7 +27,7 @@ enum TeslaOAuthError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingAppCredentials:
-            return "Add the Tesla client ID and client secret in Settings."
+            return "TeslaOne is missing its Tesla developer credentials."
         case .invalidCallback:
             return "Tesla returned to an unexpected address."
         case .stateMismatch:

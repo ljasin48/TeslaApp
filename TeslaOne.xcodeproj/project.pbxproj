@@ -311,7 +311,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "SRC=\"${SRCROOT}/Secrets/tesla-private-key.pem\"\nDEST=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/tesla-private-key.pem\"\nif [ -f \"$SRC\" ]; then\n  mkdir -p \"$(dirname \"$DEST\")\"\n  cp \"$SRC\" \"$DEST\"\nfi\n";
+			shellScript = "DEST_DIR=\"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}\"\nmkdir -p \"$DEST_DIR\"\nKEY_SRC=\"${SRCROOT}/Secrets/tesla-private-key.pem\"\nif [ -f \"$KEY_SRC\" ]; then\n  cp \"$KEY_SRC\" \"$DEST_DIR/tesla-private-key.pem\"\nfi\nOAUTH_SRC=\"${SRCROOT}/Secrets/tesla-oauth.plist\"\nif [ -f \"$OAUTH_SRC\" ]; then\n  cp \"$OAUTH_SRC\" \"$DEST_DIR/tesla-oauth.plist\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 

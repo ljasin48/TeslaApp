@@ -160,18 +160,10 @@ struct SettingsView: View {
                         Text(region.title).tag(region)
                     }
                 }
-                TextField("Client ID", text: $model.clientIDDraft)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                SecureField("Client secret", text: $model.clientSecretDraft)
-                Button("Save app credentials") {
-                    model.saveAppCredentials()
-                }
-                .disabled(!model.hasAppCredentials)
                 Button(model.isSigningIn ? "Signing in…" : "Sign in with Tesla") {
                     model.startSignIn()
                 }
-                .disabled(!model.hasAppCredentials || model.isSigningIn)
+                .disabled(model.isSigningIn)
                 if model.isConnected {
                     Button("Register with Tesla") {
                         Task { await model.registerPartner() }
@@ -205,7 +197,7 @@ struct SettingsView: View {
             }
             Section("How live data works") {
                 Text("TeslaOne reads your cars and solar through Tesla’s Fleet API. A personal developer account includes a $10 monthly credit. The app does not wake a sleeping car just to refresh the widget.")
-                Text("Create an app at developer.tesla.com, paste the client ID and secret here, then sign in with Tesla. Tokens stay in the Keychain on this iPhone and refresh automatically.")
+                Text("Tap Sign in with Tesla and approve access on Tesla’s page. Tokens stay in the Keychain on this iPhone and refresh automatically.")
             }
             Section("Widget") {
                 Text("Add the TeslaOne widget and choose Large. On iOS 27 you can also use the extra-large portrait size. The widget shows both cars and solar together.")
