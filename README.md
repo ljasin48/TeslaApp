@@ -25,9 +25,10 @@ Until Tesla sign-in succeeds, the app shows a sign-in landing page. The widget s
    `http://localhost:8742/teslaone/oauth/callback`
 
    Leave `https://my.home-assistant.io/redirect/oauth` in place if Home Assistant still uses this developer app.
-4. Enable at least Vehicle Information, Energy Product Information, and the refresh-token / offline access scope if the portal lists it.
-5. Open TeslaOne, tap **Sign in with Tesla**, and approve access on Tesla’s page.
-6. Pull down on the dashboard to refresh.
+4. Enable Vehicle Information, Vehicle Location, Vehicle Commands, Vehicle Charging Management, Energy Product Information, Energy Product Settings, Profile Information, and the refresh-token / offline access scope if the portal lists them.
+5. Open TeslaOne, tap **Sign in with Tesla**, and approve access on Tesla’s page. If TeslaOne was already signed in before commands were added, sign out and sign in again so the new scopes are granted.
+6. Open a car, tap **Add TeslaOne key**, and approve the key in the Tesla app. Commands need that virtual key on the car.
+7. Pull down on the dashboard to refresh.
 
 TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.
 
@@ -42,7 +43,7 @@ xbRLk8LdpfJ+CvVDidzaMrTvAq93aMHwaxBmuX09s8FKAh385NqvdqVebA==
 
 In the app, the landing page prompts for **Sign in with Tesla** when the account is signed out.
 
-Vehicle commands such as lock and climate are not in this first slice.
+Vehicle commands such as lock, climate, charging, and sentry are on the car page. Energy commands such as backup reserve, operation mode, and Storm Watch are on the solar page. Tesla requires signed vehicle commands, so TeslaOne signs those requests with its private key after the virtual key is added to the car.
 
 ## Install on a device
 

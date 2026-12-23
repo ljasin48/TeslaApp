@@ -17,7 +17,8 @@ enum TeslaOneConfig {
     static let redirectURI = "http://localhost:8742/teslaone/oauth/callback"
     static let partnerDomain = "ljasin48.github.io"
     static let publicKeyPath = "/.well-known/appspecific/com.tesla.3p.public-key.pem"
-    static let oauthScopes = "openid offline_access vehicle_device_data energy_device_data"
+    static let oauthScopes = "openid offline_access user_data vehicle_device_data vehicle_location vehicle_cmds vehicle_charging_cmds energy_device_data energy_cmds"
+    static let virtualKeyURL = URL(string: "https://tesla.com/_ak/\(partnerDomain)")!
     static let authorizeURL = URL(string: "https://auth.tesla.com/oauth2/v3/authorize")!
     static let tokenURL = URL(string: "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token")!
 

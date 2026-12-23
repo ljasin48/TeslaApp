@@ -10,6 +10,15 @@ enum TeslaPartnerKey {
         }
     }
 
+    static func agreementPrivateKey() -> P256.KeyAgreement.PrivateKey? {
+        prepare()
+        guard let pem = TeslaCredentials.partnerPrivateKeyPEM,
+              let signing = try? P256.Signing.PrivateKey(pemRepresentation: pem) else {
+            return nil
+        }
+        return try? P256.KeyAgreement.PrivateKey(rawRepresentation: signing.rawRepresentation)
+    }
+
     static func publicKeyPEM() -> String {
         prepare()
         guard let pem = TeslaCredentials.partnerPrivateKeyPEM,

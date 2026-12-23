@@ -16,10 +16,10 @@ struct ContentView: View {
             .background(TeslaOneTheme.background.ignoresSafeArea())
             .navigationTitle("TeslaOne")
             .navigationDestination(for: VehicleSnapshot.self) { vehicle in
-                VehicleDetailView(vehicle: vehicle)
+                VehicleDetailView(vehicleID: vehicle.id)
             }
             .navigationDestination(for: SolarSnapshot.self) { site in
-                SolarDetailView(site: site)
+                SolarDetailView(siteID: site.id)
             }
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
@@ -132,30 +132,69 @@ struct SignInLandingView: View {
 }
 
 struct VehicleDetailView: View {
-    var vehicle: VehicleSnapshot
+    var vehicleID: String
+    @EnvironmentObject private var model: TeslaOneAppModel
+    @Environment(\.openURL) private var openURL
+    @State private var chargeLimit = 80.0
+
+    private var vehicle: VehicleSnapshot? {
+        model.snapshot.vehicles.first(where: { $0.id == vehicleID })
+    }
 
     var body: some View {
         List {
-            Section(vehicle.model) {
-                labeled("Battery", TeslaOneFormat.percent(vehicle.batteryPercent))
-                labeled("Range", TeslaOneFormat.miles(vehicle.rangeMiles))
-                labeled("Status", vehicle.activity.label)
-                labeled("Lock", TeslaOneFormat.lock(vehicle.locked))
-                labeled("Climate", vehicle.climateOn == true ? "On" : vehicle.climateOn == false ? "Off" : "—")
-                labeled("Cabin", TeslaOneFormat.temperature(vehicle.insideTempF))
-                labeled("Charge limit", TeslaOneFormat.percent(vehicle.chargeLimitPercent))
-                labeled("Sentry", vehicle.sentryOn == true ? "On" : vehicle.sentryOn == false ? "Off" : "—")
-            }
-            if vehicle.activity == .charging {
-                Section("Charging") {
-                    labeled("Power", TeslaOneFormat.kilowatts(vehicle.chargingPowerKW))
-                    labeled("Minutes to full", vehicle.minutesToFull.map(String.init) ?? "—")
+            if let vehicle {
+                Section(vehicle.model) {
+                    labeled("Battery", TeslaOneFormat.percent(vehicle.batteryPercent))
+                    labeled("Range", TeslaOneFormat.miles(vehicle.rangeMiles))
+                    labeled("Status", vehicle.activity.label)
+                    labeled("Lock", TeslaOneFormat.lock(vehicle.locked))
+                    labeled("Climate", vehicle.climateOn == true ? "On" : vehicle.climateOn == false ? "Off" : "—")
+                    labeled("Cabin", TeslaOneFormat.temperature(vehicle.insideTempF))
+                    labeled("Charge limit", TeslaOneFormat.percent(vehicle.chargeLimitPercent))
+                    labeled("Sentry", vehicle.sentryOn == true ? "On" : vehicle.sentryOn == false ? "Off" : "—")
+                }
+                if vehicle.activity == .charging {
+                    Section("Charging") {
+                        labeled("Power", TeslaOneFormat.kilowatts(vehicle.chargingPowerKW))
+                        labeled("Minutes to full", vehicle.minutesToFull.map(String.init) ?? "—")
+                    }
+                }
+                Section("Key") {
+                    Button("Add TeslaOne key") {
+                        openURL(model.pairingURL(vin: vehicle.id))
+                    }
+                }
+                Section("Commands") {
+                    ForEach(TeslaVehicleCommand.allCases) { command in
+                        Button(command.title) {
+                            Task { await model.sendVehicleCommand(command, vin: vehicle.id) }
+                        }
+                        .disabled(model.isSendingCommand)
+                    }
+                }
+                Section("Charge limit") {
+                    Slider(value: $chargeLimit, in: 50...100, step: 1)
+                    Button("Set to \(Int(chargeLimit))%") {
+                        Task { await model.setChargeLimit(vin: vehicle.id, percent: Int(chargeLimit)) }
+                    }
+                    .disabled(model.isSendingCommand)
+                }
+                if let message = model.commandMessage {
+                    Section {
+                        Text(message).foregroundStyle(.secondary)
+                    }
                 }
             }
         }
-        .navigationTitle(vehicle.name)
+        .navigationTitle(vehicle?.name ?? "Vehicle")
         .scrollContentBackground(.hidden)
         .background(TeslaOneTheme.background.ignoresSafeArea())
+        .onAppear {
+            if let limit = vehicle?.chargeLimitPercent {
+                chargeLimit = Double(limit)
+            }
+        }
     }
 
     private func labeled(_ title: String, _ value: String) -> some View {
@@ -168,29 +207,90 @@ struct VehicleDetailView: View {
 }
 
 struct SolarDetailView: View {
-    var site: SolarSnapshot
+    var siteID: String
+    @EnvironmentObject private var model: TeslaOneAppModel
+    @State private var backupReserve = 20.0
+    @State private var stormWatch = false
+    @State private var operationMode = "self_consumption"
+
+    private var site: SolarSnapshot? {
+        model.snapshot.solar.first(where: { $0.id == siteID })
+    }
 
     var body: some View {
         List {
-            Section("Right now") {
-                labeled("Producing", TeslaOneFormat.kilowatts(site.solarKW))
-                labeled("Home use", TeslaOneFormat.kilowatts(site.homeKW))
-                labeled("Grid", gridText)
-                if let battery = site.batteryPercent {
-                    labeled("Battery", "\(battery)%")
+            if let site {
+                Section("Right now") {
+                    labeled("Producing", TeslaOneFormat.kilowatts(site.solarKW))
+                    labeled("Home use", TeslaOneFormat.kilowatts(site.homeKW))
+                    labeled("Grid", gridText)
+                    if let battery = site.batteryPercent {
+                        labeled("Battery", "\(battery)%")
+                    }
+                }
+                Section("Today") {
+                    labeled("Produced", TeslaOneFormat.kilowattHours(site.producedTodayKWh))
+                }
+                Section("Backup reserve") {
+                    Slider(value: $backupReserve, in: 0...100, step: 1)
+                    Button("Set to \(Int(backupReserve))%") {
+                        Task { await model.setBackupReserve(siteID: site.id, percent: Int(backupReserve)) }
+                    }
+                    .disabled(model.isSendingCommand)
+                }
+                Section("Mode") {
+                    Picker("Operation", selection: $operationMode) {
+                        Text("Self-powered").tag("self_consumption")
+                        Text("Time-based control").tag("autonomous")
+                    }
+                    Button("Save mode") {
+                        Task { await model.setOperationMode(siteID: site.id, mode: operationMode) }
+                    }
+                    .disabled(model.isSendingCommand)
+                    Toggle("Storm Watch", isOn: $stormWatch)
+                    Button("Save Storm Watch") {
+                        Task { await model.setStormMode(siteID: site.id, enabled: stormWatch) }
+                    }
+                    .disabled(model.isSendingCommand)
+                }
+                if let message = model.commandMessage {
+                    Section {
+                        Text(message).foregroundStyle(.secondary)
+                    }
                 }
             }
-            Section("Today") {
-                labeled("Produced", TeslaOneFormat.kilowattHours(site.producedTodayKWh))
-            }
         }
-        .navigationTitle(site.name)
+        .navigationTitle(site?.name ?? "Solar")
         .scrollContentBackground(.hidden)
         .background(TeslaOneTheme.background.ignoresSafeArea())
+        .task {
+            await loadSiteInfo()
+        }
+    }
+
+    private func loadSiteInfo() async {
+        do {
+            let token = try await TeslaOAuth.validAccessToken()
+            let info = try await TeslaFleetClient(token: token, region: TeslaCredentials.region).energySiteInfo(siteID: siteID)
+            if let reserve = info["backup_reserve_percent"] as? Int {
+                backupReserve = Double(reserve)
+            } else if let reserve = info["backup_reserve_percent"] as? Double {
+                backupReserve = reserve
+            }
+            if let mode = info["default_real_mode"] as? String {
+                operationMode = mode
+            }
+            if let storm = info["user_settings"] as? [String: Any],
+               let enabled = storm["storm_mode_enabled"] as? Bool {
+                stormWatch = enabled
+            }
+        } catch {
+            model.commandMessage = error.localizedDescription
+        }
     }
 
     private var gridText: String {
-        guard let grid = site.gridKW else { return "—" }
+        guard let grid = site?.gridKW else { return "—" }
         if grid < 0 { return String(format: "Exporting %.1f kW", abs(grid)) }
         return String(format: "Importing %.1f kW", grid)
     }

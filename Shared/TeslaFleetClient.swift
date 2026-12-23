@@ -170,19 +170,114 @@ struct TeslaFleetClient {
         return nil
     }
 
+    func wakeVehicle(vin: String) async throws {
+        _ = try await sendJSON(path: "/api/1/vehicles/\(vin)/wake_up", method: "POST", body: [:])
+    }
+
+    func sendVehicleCommand(vin: String, command: TeslaVehicleCommand) async throws {
+        if command == .wake {
+            try await wakeVehicle(vin: vin)
+            return
+        }
+        try await wakeIfNeeded(vin: vin)
+        try await TeslaVehicleProtocol.shared.send(
+            vin: vin,
+            domain: command.domain,
+            payload: command.payload,
+            token: token,
+            region: region
+        )
+    }
+
+    func setChargeLimit(vin: String, percent: Int) async throws {
+        try await wakeIfNeeded(vin: vin)
+        try await TeslaVehicleProtocol.shared.send(
+            vin: vin,
+            domain: .infotainment,
+            payload: TeslaCommandPayload.setChargeLimit(percent),
+            token: token,
+            region: region
+        )
+    }
+
+    func setCabinTemperature(vin: String, fahrenheit: Int) async throws {
+        try await wakeIfNeeded(vin: vin)
+        let celsius = Float(fahrenheit - 32) * 5 / 9
+        try await TeslaVehicleProtocol.shared.send(
+            vin: vin,
+            domain: .infotainment,
+            payload: TeslaCommandPayload.setTemps(celsius: celsius),
+            token: token,
+            region: region
+        )
+    }
+
+    func energySiteInfo(siteID: String) async throws -> [String: Any] {
+        let json = try await getJSON(path: "/api/1/energy_sites/\(siteID)/site_info")
+        return json["response"] as? [String: Any] ?? [:]
+    }
+
+    func setBackupReserve(siteID: String, percent: Int) async throws {
+        _ = try await sendJSON(
+            path: "/api/1/energy_sites/\(siteID)/backup",
+            method: "POST",
+            body: ["backup_reserve_percent": percent]
+        )
+    }
+
+    func setOperationMode(siteID: String, mode: String) async throws {
+        _ = try await sendJSON(
+            path: "/api/1/energy_sites/\(siteID)/operation",
+            method: "POST",
+            body: ["default_real_mode": mode]
+        )
+    }
+
+    func setStormMode(siteID: String, enabled: Bool) async throws {
+        _ = try await sendJSON(
+            path: "/api/1/energy_sites/\(siteID)/storm_mode",
+            method: "POST",
+            body: ["enabled": enabled]
+        )
+    }
+
+    private func wakeIfNeeded(vin: String) async throws {
+        let summary = try await getJSON(path: "/api/1/vehicles/\(vin)")
+        let state = ((summary["response"] as? [String: Any])?["state"] as? String) ?? ""
+        if state != "online" {
+            try await wakeVehicle(vin: vin)
+            for _ in 0..<10 {
+                try await Task.sleep(nanoseconds: 1_500_000_000)
+                let again = try await getJSON(path: "/api/1/vehicles/\(vin)")
+                let next = ((again["response"] as? [String: Any])?["state"] as? String) ?? ""
+                if next == "online" { return }
+            }
+        }
+    }
+
     private func getJSON(path: String) async throws -> [String: Any] {
+        try await sendJSON(path: path, method: "GET", body: nil)
+    }
+
+    private func sendJSON(path: String, method: String, body: [String: Any]?) async throws -> [String: Any] {
         guard let url = URL(string: path, relativeTo: region.baseURL) else {
             throw TeslaFleetError.badResponse
         }
         var request = URLRequest(url: url)
+        request.httpMethod = method
         request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
+        if let body {
+            request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+            request.httpBody = try JSONSerialization.data(withJSONObject: body)
+        }
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse else { throw TeslaFleetError.badResponse }
         if !(200..<300).contains(http.statusCode) {
             let message = String(data: data, encoding: .utf8) ?? "Unknown error"
             throw TeslaFleetError.http(http.statusCode, message)
         }
+        if data.isEmpty { return [:] }
         guard let json = try JSONSerialization.jsonObject(with: data) as? [String: Any] else {
             throw TeslaFleetError.decoding
         }

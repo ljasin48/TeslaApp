@@ -10,6 +10,8 @@ final class TeslaOneAppModel: ObservableObject {
     @Published var isConnected: Bool
     @Published var signInSession: TeslaOAuthSession?
     @Published var authMessage: String?
+    @Published var commandMessage: String?
+    @Published var isSendingCommand = false
 
     init() {
         TeslaCredentials.prepare()
@@ -67,6 +69,65 @@ final class TeslaOneAppModel: ObservableObject {
         isConnected = false
         authMessage = nil
         await refresh()
+    }
+
+    func sendVehicleCommand(_ command: TeslaVehicleCommand, vin: String) async {
+        await runCommand {
+            let token = try await TeslaOAuth.validAccessToken()
+            let client = TeslaFleetClient(token: token, region: TeslaCredentials.region)
+            try await client.sendVehicleCommand(vin: vin, command: command)
+        }
+    }
+
+    func setChargeLimit(vin: String, percent: Int) async {
+        await runCommand {
+            let token = try await TeslaOAuth.validAccessToken()
+            let client = TeslaFleetClient(token: token, region: TeslaCredentials.region)
+            try await client.setChargeLimit(vin: vin, percent: percent)
+        }
+    }
+
+    func setBackupReserve(siteID: String, percent: Int) async {
+        await runCommand {
+            let token = try await TeslaOAuth.validAccessToken()
+            let client = TeslaFleetClient(token: token, region: TeslaCredentials.region)
+            try await client.setBackupReserve(siteID: siteID, percent: percent)
+        }
+    }
+
+    func setOperationMode(siteID: String, mode: String) async {
+        await runCommand {
+            let token = try await TeslaOAuth.validAccessToken()
+            let client = TeslaFleetClient(token: token, region: TeslaCredentials.region)
+            try await client.setOperationMode(siteID: siteID, mode: mode)
+        }
+    }
+
+    func setStormMode(siteID: String, enabled: Bool) async {
+        await runCommand {
+            let token = try await TeslaOAuth.validAccessToken()
+            let client = TeslaFleetClient(token: token, region: TeslaCredentials.region)
+            try await client.setStormMode(siteID: siteID, enabled: enabled)
+        }
+    }
+
+    func pairingURL(vin: String) -> URL {
+        var components = URLComponents(url: TeslaOneConfig.virtualKeyURL, resolvingAgainstBaseURL: false)!
+        components.queryItems = [URLQueryItem(name: "vin", value: vin)]
+        return components.url ?? TeslaOneConfig.virtualKeyURL
+    }
+
+    private func runCommand(_ work: () async throws -> Void) async {
+        isSendingCommand = true
+        commandMessage = nil
+        do {
+            try await work()
+            commandMessage = "Done."
+            await refresh()
+        } catch {
+            commandMessage = error.localizedDescription
+        }
+        isSendingCommand = false
     }
 
     func registerPartner() async {
