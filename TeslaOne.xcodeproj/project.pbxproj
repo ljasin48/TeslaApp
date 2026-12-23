@@ -1,0 +1,513 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C10000000000000000000001 /* TeslaOneApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000001 /* TeslaOneApp.swift */; };
+		C10000000000000000000002 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000002 /* ContentView.swift */; };
+		C10000000000000000000003 /* TeslaOneAppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000003 /* TeslaOneAppModel.swift */; };
+		C10000000000000000000004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000004 /* Assets.xcassets */; };
+		C10000000000000000000005 /* TeslaOneConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000005 /* TeslaOneConfig.swift */; };
+		C10000000000000000000006 /* TeslaOneModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000006 /* TeslaOneModels.swift */; };
+		C10000000000000000000007 /* SampleTeslaOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000007 /* SampleTeslaOne.swift */; };
+		C10000000000000000000008 /* TeslaOneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000008 /* TeslaOneStore.swift */; };
+		C10000000000000000000009 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000009 /* KeychainStore.swift */; };
+		C1000000000000000000000A /* TeslaCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000A /* TeslaCredentials.swift */; };
+		C1000000000000000000000B /* TeslaFleetClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000B /* TeslaFleetClient.swift */; };
+		C1000000000000000000000C /* TeslaOneFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000C /* TeslaOneFetcher.swift */; };
+		C1000000000000000000000D /* TeslaOneTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000D /* TeslaOneTheme.swift */; };
+		C1000000000000000000000E /* TeslaOneViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000E /* TeslaOneViews.swift */; };
+		C1000000000000000000000F /* RefreshTeslaOneIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000F /* RefreshTeslaOneIntent.swift */; };
+		C10000000000000000000010 /* TeslaOneWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = C20000000000000000000011 /* TeslaOneWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		C10000000000000000000012 /* TeslaOneWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000012 /* TeslaOneWidgetBundle.swift */; };
+		C10000000000000000000013 /* TeslaOneConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000005 /* TeslaOneConfig.swift */; };
+		C10000000000000000000014 /* TeslaOneModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000006 /* TeslaOneModels.swift */; };
+		C10000000000000000000015 /* SampleTeslaOne.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000007 /* SampleTeslaOne.swift */; };
+		C10000000000000000000016 /* TeslaOneStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000008 /* TeslaOneStore.swift */; };
+		C10000000000000000000017 /* KeychainStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000009 /* KeychainStore.swift */; };
+		C10000000000000000000018 /* TeslaCredentials.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000A /* TeslaCredentials.swift */; };
+		C10000000000000000000019 /* TeslaFleetClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000B /* TeslaFleetClient.swift */; };
+		C1000000000000000000001A /* TeslaOneFetcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000C /* TeslaOneFetcher.swift */; };
+		C1000000000000000000001B /* TeslaOneTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000D /* TeslaOneTheme.swift */; };
+		C1000000000000000000001C /* TeslaOneViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000E /* TeslaOneViews.swift */; };
+		C1000000000000000000001D /* RefreshTeslaOneIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2000000000000000000000F /* RefreshTeslaOneIntent.swift */; };
+		C1000000000000000000001E /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2000000000000000000001E /* WidgetKit.framework */; };
+		C1000000000000000000001F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2000000000000000000001F /* SwiftUI.framework */; };
+		C10000000000000000000020 /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2000000000000000000001E /* WidgetKit.framework */; };
+		C10000000000000000000021 /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = C2000000000000000000001F /* SwiftUI.framework */; };
+		C10000000000000000000022 /* TeslaOAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000022 /* TeslaOAuth.swift */; };
+		C10000000000000000000023 /* TeslaOAuth.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000022 /* TeslaOAuth.swift */; };
+		C10000000000000000000024 /* TeslaSignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C20000000000000000000024 /* TeslaSignInView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		C30000000000000000000001 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = C40000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = C50000000000000000000002;
+			remoteInfo = TeslaOneWidget;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		C60000000000000000000001 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C10000000000000000000010 /* TeslaOneWidget.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		C20000000000000000000001 /* TeslaOneApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneApp.swift; sourceTree = "<group>"; };
+		C20000000000000000000002 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		C20000000000000000000003 /* TeslaOneAppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneAppModel.swift; sourceTree = "<group>"; };
+		C20000000000000000000024 /* TeslaSignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaSignInView.swift; sourceTree = "<group>"; };
+		C20000000000000000000004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		C20000000000000000000005 /* TeslaOneConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneConfig.swift; sourceTree = "<group>"; };
+		C20000000000000000000006 /* TeslaOneModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneModels.swift; sourceTree = "<group>"; };
+		C20000000000000000000007 /* SampleTeslaOne.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleTeslaOne.swift; sourceTree = "<group>"; };
+		C20000000000000000000008 /* TeslaOneStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneStore.swift; sourceTree = "<group>"; };
+		C20000000000000000000009 /* KeychainStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainStore.swift; sourceTree = "<group>"; };
+		C2000000000000000000000A /* TeslaCredentials.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaCredentials.swift; sourceTree = "<group>"; };
+		C20000000000000000000022 /* TeslaOAuth.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOAuth.swift; sourceTree = "<group>"; };
+		C2000000000000000000000B /* TeslaFleetClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaFleetClient.swift; sourceTree = "<group>"; };
+		C2000000000000000000000C /* TeslaOneFetcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneFetcher.swift; sourceTree = "<group>"; };
+		C2000000000000000000000D /* TeslaOneTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneTheme.swift; sourceTree = "<group>"; };
+		C2000000000000000000000E /* TeslaOneViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneViews.swift; sourceTree = "<group>"; };
+		C2000000000000000000000F /* RefreshTeslaOneIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RefreshTeslaOneIntent.swift; sourceTree = "<group>"; };
+		C20000000000000000000010 /* TeslaOne.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = TeslaOne.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		C20000000000000000000011 /* TeslaOneWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TeslaOneWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		C20000000000000000000012 /* TeslaOneWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TeslaOneWidgetBundle.swift; sourceTree = "<group>"; };
+		C20000000000000000000013 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C20000000000000000000014 /* TeslaOne.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TeslaOne.entitlements; sourceTree = "<group>"; };
+		C20000000000000000000015 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		C20000000000000000000016 /* TeslaOneWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = TeslaOneWidget.entitlements; sourceTree = "<group>"; };
+		C2000000000000000000001E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+		C2000000000000000000001F /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C70000000000000000000001 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C1000000000000000000001E /* WidgetKit.framework in Frameworks */,
+				C1000000000000000000001F /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C70000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000020 /* WidgetKit.framework in Frameworks */,
+				C10000000000000000000021 /* SwiftUI.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		C80000000000000000000001 = {
+			isa = PBXGroup;
+			children = (
+				C80000000000000000000002 /* TeslaOne */,
+				C80000000000000000000003 /* TeslaOneWidget */,
+				C80000000000000000000004 /* Shared */,
+				C80000000000000000000005 /* Frameworks */,
+				C80000000000000000000006 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C80000000000000000000002 /* TeslaOne */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000001 /* TeslaOneApp.swift */,
+				C20000000000000000000002 /* ContentView.swift */,
+				C20000000000000000000003 /* TeslaOneAppModel.swift */,
+				C20000000000000000000024 /* TeslaSignInView.swift */,
+				C20000000000000000000004 /* Assets.xcassets */,
+				C20000000000000000000013 /* Info.plist */,
+				C20000000000000000000014 /* TeslaOne.entitlements */,
+			);
+			path = TeslaOne;
+			sourceTree = "<group>";
+		};
+		C80000000000000000000003 /* TeslaOneWidget */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000012 /* TeslaOneWidgetBundle.swift */,
+				C20000000000000000000015 /* Info.plist */,
+				C20000000000000000000016 /* TeslaOneWidget.entitlements */,
+			);
+			path = TeslaOneWidget;
+			sourceTree = "<group>";
+		};
+		C80000000000000000000004 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000005 /* TeslaOneConfig.swift */,
+				C20000000000000000000006 /* TeslaOneModels.swift */,
+				C20000000000000000000007 /* SampleTeslaOne.swift */,
+				C20000000000000000000008 /* TeslaOneStore.swift */,
+				C20000000000000000000009 /* KeychainStore.swift */,
+				C2000000000000000000000A /* TeslaCredentials.swift */,
+				C20000000000000000000022 /* TeslaOAuth.swift */,
+				C2000000000000000000000B /* TeslaFleetClient.swift */,
+				C2000000000000000000000C /* TeslaOneFetcher.swift */,
+				C2000000000000000000000D /* TeslaOneTheme.swift */,
+				C2000000000000000000000E /* TeslaOneViews.swift */,
+				C2000000000000000000000F /* RefreshTeslaOneIntent.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		C80000000000000000000005 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				C2000000000000000000001E /* WidgetKit.framework */,
+				C2000000000000000000001F /* SwiftUI.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		C80000000000000000000006 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				C20000000000000000000010 /* TeslaOne.app */,
+				C20000000000000000000011 /* TeslaOneWidget.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		C50000000000000000000001 /* TeslaOne */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C90000000000000000000001 /* Build configuration list for PBXNativeTarget "TeslaOne" */;
+			buildPhases = (
+				C70000000000000000000011 /* Sources */,
+				C70000000000000000000001 /* Frameworks */,
+				C70000000000000000000021 /* Resources */,
+				C60000000000000000000001 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				CA0000000000000000000001 /* PBXTargetDependency */,
+			);
+			name = TeslaOne;
+			productName = TeslaOne;
+			productReference = C20000000000000000000010 /* TeslaOne.app */;
+			productType = "com.apple.product-type.application";
+		};
+		C50000000000000000000002 /* TeslaOneWidget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C90000000000000000000002 /* Build configuration list for PBXNativeTarget "TeslaOneWidget" */;
+			buildPhases = (
+				C70000000000000000000012 /* Sources */,
+				C70000000000000000000002 /* Frameworks */,
+				C70000000000000000000022 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = TeslaOneWidget;
+			productName = TeslaOneWidget;
+			productReference = C20000000000000000000011 /* TeslaOneWidget.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		C40000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2700;
+				LastUpgradeCheck = 2700;
+				TargetAttributes = {
+					C50000000000000000000001 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+					C50000000000000000000002 = {
+						CreatedOnToolsVersion = 27.0;
+					};
+				};
+			};
+			buildConfigurationList = C90000000000000000000003 /* Build configuration list for PBXProject "TeslaOne" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = C80000000000000000000001;
+			productRefGroup = C80000000000000000000006 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C50000000000000000000001 /* TeslaOne */,
+				C50000000000000000000002 /* TeslaOneWidget */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C70000000000000000000021 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000004 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C70000000000000000000022 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		C70000000000000000000011 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000001 /* TeslaOneApp.swift in Sources */,
+				C10000000000000000000002 /* ContentView.swift in Sources */,
+				C10000000000000000000003 /* TeslaOneAppModel.swift in Sources */,
+				C10000000000000000000024 /* TeslaSignInView.swift in Sources */,
+				C10000000000000000000005 /* TeslaOneConfig.swift in Sources */,
+				C10000000000000000000006 /* TeslaOneModels.swift in Sources */,
+				C10000000000000000000007 /* SampleTeslaOne.swift in Sources */,
+				C10000000000000000000008 /* TeslaOneStore.swift in Sources */,
+				C10000000000000000000009 /* KeychainStore.swift in Sources */,
+				C1000000000000000000000A /* TeslaCredentials.swift in Sources */,
+				C10000000000000000000022 /* TeslaOAuth.swift in Sources */,
+				C1000000000000000000000B /* TeslaFleetClient.swift in Sources */,
+				C1000000000000000000000C /* TeslaOneFetcher.swift in Sources */,
+				C1000000000000000000000D /* TeslaOneTheme.swift in Sources */,
+				C1000000000000000000000E /* TeslaOneViews.swift in Sources */,
+				C1000000000000000000000F /* RefreshTeslaOneIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C70000000000000000000012 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C10000000000000000000012 /* TeslaOneWidgetBundle.swift in Sources */,
+				C10000000000000000000013 /* TeslaOneConfig.swift in Sources */,
+				C10000000000000000000014 /* TeslaOneModels.swift in Sources */,
+				C10000000000000000000015 /* SampleTeslaOne.swift in Sources */,
+				C10000000000000000000016 /* TeslaOneStore.swift in Sources */,
+				C10000000000000000000017 /* KeychainStore.swift in Sources */,
+				C10000000000000000000018 /* TeslaCredentials.swift in Sources */,
+				C10000000000000000000023 /* TeslaOAuth.swift in Sources */,
+				C10000000000000000000019 /* TeslaFleetClient.swift in Sources */,
+				C1000000000000000000001A /* TeslaOneFetcher.swift in Sources */,
+				C1000000000000000000001B /* TeslaOneTheme.swift in Sources */,
+				C1000000000000000000001C /* TeslaOneViews.swift in Sources */,
+				C1000000000000000000001D /* RefreshTeslaOneIntent.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		CA0000000000000000000001 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C50000000000000000000002 /* TeslaOneWidget */;
+			targetProxy = C30000000000000000000001 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		CB0000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		CB0000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 5.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		CB0000000000000000000003 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TeslaOne/TeslaOne.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaOne/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.TeslaOne;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CB0000000000000000000004 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = TeslaOne/TeslaOne.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaOne/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.TeslaOne;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		CB0000000000000000000005 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TeslaOneWidget/TeslaOneWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaOneWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.TeslaOne.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		CB0000000000000000000006 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = TeslaOneWidget/TeslaOneWidget.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = HZMFVJ4B45;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = TeslaOneWidget/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.ljasin.TeslaOne.widget;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		C90000000000000000000001 /* Build configuration list for PBXNativeTarget "TeslaOne" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB0000000000000000000003 /* Debug */,
+				CB0000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C90000000000000000000002 /* Build configuration list for PBXNativeTarget "TeslaOneWidget" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB0000000000000000000005 /* Debug */,
+				CB0000000000000000000006 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		C90000000000000000000003 /* Build configuration list for PBXProject "TeslaOne" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CB0000000000000000000001 /* Debug */,
+				CB0000000000000000000002 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = C40000000000000000000001 /* Project object */;
+}

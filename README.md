@@ -1,2 +1,41 @@
-# TeslaApp
-A Tesla app and widget.
+# TeslaOne
+
+iPhone app and large Home Screen widget for two Tesla vehicles and home solar. Tesla’s own widgets show one product at a time. TeslaOne puts the whole set on one large widget and one dashboard.
+
+This project lives in the TeslaApp repository.
+
+Until Tesla sign-in succeeds, the app and widget show labeled sample data for two cars and solar.
+
+## Open in Xcode
+
+1. Open `TeslaOne.xcodeproj` on a Mac with Xcode 27.
+2. Select the **TeslaOne** target, set your Team, and confirm App Group `group.com.ljasin.TeslaOne` on both the app and the widget.
+3. Run on an iPhone or the iPhone Duo simulator.
+4. On the Home Screen, add **TeslaOne** and choose Large. On iOS 27 you can also use extra-large portrait.
+
+## Live Tesla data
+
+1. Create a Fleet API app at [developer.tesla.com](https://developer.tesla.com/). Use **Authorization Code and Machine-to-Machine**.
+2. Keep the public-key origin you already use, such as `https://fleetkey.net`.
+3. Add TeslaOne’s redirect URI to **Allowed Redirect URI(s)**:
+
+   `http://localhost:8742/teslaone/oauth/callback`
+
+   Leave `https://my.home-assistant.io/redirect/oauth` in place if Home Assistant still uses this developer app.
+4. Enable at least Vehicle Information, Energy Product Information, and the refresh-token / offline access scope if the portal lists it.
+5. In TeslaOne Settings, paste the Client ID and Client Secret, confirm the public key domain, then tap **Sign in with Tesla**.
+6. Pull down on the dashboard to refresh.
+
+TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.
+
+Vehicle commands such as lock and climate are not in this first slice.
+
+## Install on a device
+
+This repository does not include signing certificates. On a Mac:
+
+```bash
+xcodebuild -project TeslaOne.xcodeproj -scheme TeslaOne -destination 'generic/platform=iOS' -allowProvisioningUpdates
+```
+
+Then install from Xcode onto the paired iPhone Duo.

@@ -1,0 +1,45 @@
+import Foundation
+
+enum TeslaOneConfig {
+    static let appGroupID = "group.com.ljasin.TeslaOne"
+    static let keychainService = "com.ljasin.TeslaOne"
+    static let cacheKey = "teslaone.snapshot"
+    static let tokenAccount = "tesla.accessToken"
+    static let refreshAccount = "tesla.refreshToken"
+    static let expiryAccount = "tesla.expiresAt"
+    static let clientIDAccount = "tesla.clientID"
+    static let clientSecretAccount = "tesla.clientSecret"
+    static let originAccount = "tesla.originDomain"
+    static let regionAccount = "tesla.region"
+
+    /// Dedicated TeslaOne OAuth callback. Register this exact URI on the Tesla developer app.
+    /// Tesla accepts localhost over HTTP. The sign-in view intercepts the redirect; nothing needs to listen on the phone.
+    static let redirectURI = "http://localhost:8742/teslaone/oauth/callback"
+    static let defaultOriginDomain = "fleetkey.net"
+    static let oauthScopes = "openid offline_access vehicle_device_data energy_device_data"
+    static let authorizeURL = URL(string: "https://auth.tesla.com/oauth2/v3/authorize")!
+    static let tokenURL = URL(string: "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token")!
+}
+
+enum TeslaRegion: String, CaseIterable, Identifiable, Codable {
+    case northAmerica
+    case europe
+
+    var id: String { rawValue }
+
+    var title: String {
+        switch self {
+        case .northAmerica: return "North America"
+        case .europe: return "Europe"
+        }
+    }
+
+    var baseURL: URL {
+        switch self {
+        case .northAmerica:
+            return URL(string: "https://fleet-api.prd.na.vn.cloud.tesla.com")!
+        case .europe:
+            return URL(string: "https://fleet-api.prd.eu.vn.cloud.tesla.com")!
+        }
+    }
+}
