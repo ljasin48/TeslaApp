@@ -4,7 +4,7 @@ iPhone app and large Home Screen widget for two Tesla vehicles and home solar. T
 
 This project lives in the TeslaApp repository.
 
-Until Tesla sign-in succeeds, the app and widget show labeled sample data for two cars and solar.
+Until Tesla sign-in succeeds, the app shows a sign-in landing page. The widget shows labeled sample data for two cars and solar.
 
 ## Open in Xcode
 
@@ -26,7 +26,7 @@ Until Tesla sign-in succeeds, the app and widget show labeled sample data for tw
 
    Leave `https://my.home-assistant.io/redirect/oauth` in place if Home Assistant still uses this developer app.
 4. Enable at least Vehicle Information, Energy Product Information, and the refresh-token / offline access scope if the portal lists it.
-5. In TeslaOne Settings, tap **Sign in with Tesla** and approve access on Tesla’s page.
+5. Open TeslaOne, tap **Sign in with Tesla**, and approve access on Tesla’s page.
 6. Pull down on the dashboard to refresh.
 
 TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.
@@ -40,7 +40,7 @@ xbRLk8LdpfJ+CvVDidzaMrTvAq93aMHwaxBmuX09s8FKAh385NqvdqVebA==
 -----END PUBLIC KEY-----
 ```
 
-In the app, Settings only needs **Sign in with Tesla**.
+In the app, the landing page prompts for **Sign in with Tesla** when the account is signed out.
 
 Vehicle commands such as lock and climate are not in this first slice.
 

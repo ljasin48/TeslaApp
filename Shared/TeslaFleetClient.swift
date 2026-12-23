@@ -9,7 +9,7 @@ enum TeslaFleetError: LocalizedError {
     var errorDescription: String? {
         switch self {
         case .missingToken:
-            return "Sign in with Tesla in Settings."
+            return "Sign in with Tesla."
         case .badResponse:
             return "Tesla returned an unexpected response."
         case .http(let code, let message):

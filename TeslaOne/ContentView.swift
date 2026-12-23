@@ -6,37 +6,12 @@ struct ContentView: View {
 
     var body: some View {
         NavigationStack {
-            ScrollView {
-                VStack(alignment: .leading, spacing: 16) {
-                    if let message = model.snapshot.statusMessage {
-                        Text(message)
-                            .font(.footnote)
-                            .foregroundStyle(TeslaOneTheme.muted)
-                            .padding(12)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            .background(TeslaOneTheme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
-                    }
-
-                    ForEach(model.snapshot.vehicles) { vehicle in
-                        NavigationLink(value: vehicle) {
-                            VehicleRowView(vehicle: vehicle, compact: false)
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    ForEach(model.snapshot.solar) { site in
-                        NavigationLink(value: site) {
-                            SolarRowView(site: site, compact: false)
-                        }
-                        .buttonStyle(.plain)
-                    }
-
-                    if model.snapshot.vehicles.isEmpty && model.snapshot.solar.isEmpty {
-                        Text("No Tesla products yet. Sign in with Tesla in Settings, or keep using sample data.")
-                            .foregroundStyle(TeslaOneTheme.muted)
-                    }
+            Group {
+                if model.isConnected {
+                    dashboard
+                } else {
+                    SignInLandingView()
                 }
-                .padding(16)
             }
             .background(TeslaOneTheme.background.ignoresSafeArea())
             .navigationTitle("TeslaOne")
@@ -55,14 +30,18 @@ struct ContentView: View {
                     }
                 }
             }
-            .refreshable {
-                await model.refresh()
-            }
-            .overlay {
-                if model.isRefreshing && model.snapshot.vehicles.isEmpty {
-                    ProgressView()
-                }
-            }
+        }
+        .sheet(item: Binding(
+            get: { model.signInSession.map(SignInSheet.init) },
+            set: { if $0 == nil { model.cancelSignIn() } }
+        )) { sheet in
+            TeslaSignInView(
+                session: sheet.session,
+                onCallback: { url in
+                    Task { await model.finishSignIn(callback: url) }
+                },
+                onCancel: { model.cancelSignIn() }
+            )
         }
         .task {
             await model.refresh()
@@ -72,6 +51,83 @@ struct ContentView: View {
                 Task { await model.refresh() }
             }
         }
+        .onChange(of: model.isConnected) { _, connected in
+            if connected {
+                Task { await model.refresh() }
+            }
+        }
+    }
+
+    private var dashboard: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                if let message = model.snapshot.statusMessage {
+                    Text(message)
+                        .font(.footnote)
+                        .foregroundStyle(TeslaOneTheme.muted)
+                        .padding(12)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .background(TeslaOneTheme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
+                }
+
+                ForEach(model.snapshot.vehicles) { vehicle in
+                    NavigationLink(value: vehicle) {
+                        VehicleRowView(vehicle: vehicle, compact: false)
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                ForEach(model.snapshot.solar) { site in
+                    NavigationLink(value: site) {
+                        SolarRowView(site: site, compact: false)
+                    }
+                    .buttonStyle(.plain)
+                }
+
+                if model.snapshot.vehicles.isEmpty && model.snapshot.solar.isEmpty {
+                    Text("No Tesla products yet.")
+                        .foregroundStyle(TeslaOneTheme.muted)
+                }
+            }
+            .padding(16)
+        }
+        .refreshable {
+            await model.refresh()
+        }
+        .overlay {
+            if model.isRefreshing && model.snapshot.vehicles.isEmpty {
+                ProgressView()
+            }
+        }
+    }
+}
+
+struct SignInLandingView: View {
+    @EnvironmentObject private var model: TeslaOneAppModel
+
+    var body: some View {
+        VStack(spacing: 20) {
+            Spacer()
+            Text("Sign in to see your cars and solar.")
+                .font(.title3)
+                .multilineTextAlignment(.center)
+                .foregroundStyle(.white)
+            Button(model.isSigningIn ? "Signing in…" : "Sign in with Tesla") {
+                model.startSignIn()
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(TeslaOneTheme.accent)
+            .disabled(model.isSigningIn)
+            if let message = model.authMessage {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(TeslaOneTheme.muted)
+                    .multilineTextAlignment(.center)
+            }
+            Spacer()
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 }
 
@@ -154,27 +210,21 @@ struct SettingsView: View {
     var body: some View {
         Form {
             Section("Tesla") {
-                LabeledContent("Status", value: model.isConnected ? "Connected" : "Sample data")
+                LabeledContent("Status", value: model.isConnected ? "Connected" : "Signed out")
                 Picker("Region", selection: $model.region) {
                     ForEach(TeslaRegion.allCases) { region in
                         Text(region.title).tag(region)
                     }
                 }
-                Button(model.isSigningIn ? "Signing in…" : "Sign in with Tesla") {
-                    model.startSignIn()
-                }
-                .disabled(model.isSigningIn)
                 if model.isConnected {
                     Button("Register with Tesla") {
                         Task { await model.registerPartner() }
                     }
-                }
-                if let message = model.authMessage {
-                    Text(message)
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                if model.isConnected {
+                    if let message = model.authMessage {
+                        Text(message)
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                     Button("Disconnect", role: .destructive) {
                         Task { await model.disconnect() }
                     }
@@ -182,18 +232,6 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
-        .sheet(item: Binding(
-            get: { model.signInSession.map(SignInSheet.init) },
-            set: { if $0 == nil { model.cancelSignIn() } }
-        )) { sheet in
-            TeslaSignInView(
-                session: sheet.session,
-                onCallback: { url in
-                    Task { await model.finishSignIn(callback: url) }
-                },
-                onCancel: { model.cancelSignIn() }
-            )
-        }
     }
 }
 
