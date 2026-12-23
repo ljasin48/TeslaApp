@@ -43,6 +43,7 @@ struct VehicleSnapshot: Codable, Identifiable, Hashable {
     var latitude: Double?
     var longitude: Double?
     var locationName: String?
+    var exteriorColor: String?
     var updatedAt: Date
 }
 

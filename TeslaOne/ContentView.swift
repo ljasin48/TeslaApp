@@ -100,6 +100,7 @@ struct ContentView: View {
                             VehicleRowView(vehicle: vehicle, compact: false)
                         }
                         .buttonStyle(.plain)
+                        .id("\(vehicle.id)-\(model.paint(for: vehicle.id).rawValue)-\(vehicle.exteriorColor ?? "")")
                     case .solar(let site):
                         NavigationLink(value: site) {
                             SolarRowView(site: site, compact: false)
@@ -125,6 +126,9 @@ struct ContentView: View {
             Section {
                 ForEach(model.allProducts) { product in
                     HStack {
+                        Image(systemName: productIcon(product))
+                            .foregroundStyle(.white)
+                            .frame(width: 22)
                         VStack(alignment: .leading, spacing: 2) {
                             Text(product.name)
                                 .foregroundStyle(.white)
@@ -152,6 +156,13 @@ struct ContentView: View {
         }
         .scrollContentBackground(.hidden)
         .environment(\.editMode, .constant(.active))
+    }
+
+    private func productIcon(_ product: TeslaOneProduct) -> String {
+        switch product {
+        case .vehicle: return "car.fill"
+        case .solar: return "house.fill"
+        }
     }
 }
 
@@ -374,6 +385,18 @@ struct SettingsView: View {
                     }
                     .onMove { source, destination in
                         model.moveProducts(from: source, to: destination)
+                    }
+                }
+                Section("Card colors") {
+                    ForEach(model.snapshot.vehicles) { vehicle in
+                        Picker(vehicle.name, selection: Binding(
+                            get: { model.paint(for: vehicle.id) },
+                            set: { model.setPaint($0, for: vehicle.id) }
+                        )) {
+                            ForEach(TeslaCardPaint.allCases) { paint in
+                                Text(paint.title).tag(paint)
+                            }
+                        }
                     }
                 }
             }

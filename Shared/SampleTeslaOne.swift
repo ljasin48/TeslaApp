@@ -23,6 +23,7 @@ enum SampleTeslaOne {
                     latitude: 37.3318,
                     longitude: -122.0312,
                     locationName: "Cupertino, CA",
+                    exteriorColor: "PearlWhite",
                     updatedAt: now
                 ),
                 VehicleSnapshot(
@@ -43,6 +44,7 @@ enum SampleTeslaOne {
                     latitude: 37.3318,
                     longitude: -122.0312,
                     locationName: "Cupertino, CA",
+                    exteriorColor: "DeepBlue",
                     updatedAt: now
                 ),
             ],

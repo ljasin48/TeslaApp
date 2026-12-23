@@ -48,6 +48,8 @@ Vehicle commands such as lock, climate, charging, and sentry are on the car page
 
 Each car card shows battery, range, location, and mileage. The battery bar is red from 0–10%, yellow from 10–20%, and green above 20%. Location comes from Tesla’s vehicle data and is reverse-geocoded on the phone. Mileage is the car’s odometer.
 
+Car cards use Tesla’s reported paint color when it is available. Settings can override a car to gray, white, black, silver, red, or blue. Vehicle cards use a car icon; solar cards use a house icon.
+
 ## Install on a device
 
 This repository does not include signing certificates. On a Mac:

@@ -5,6 +5,7 @@ enum TeslaOneConfig {
     static let keychainService = "com.ljasin.TeslaOne"
     static let cacheKey = "teslaone.snapshot"
     static let layoutKey = "teslaone.layout"
+    static let appearanceKey = "teslaone.appearance"
     static let tokenAccount = "tesla.accessToken"
     static let refreshAccount = "tesla.refreshToken"
     static let expiryAccount = "tesla.expiresAt"

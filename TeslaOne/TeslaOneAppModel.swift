@@ -5,6 +5,7 @@ import SwiftUI
 final class TeslaOneAppModel: ObservableObject {
     @Published var snapshot: TeslaOneSnapshot
     @Published var layout: TeslaOneLayout
+    @Published var paints: [String: TeslaCardPaint]
     @Published var isRefreshing = false
     @Published var isSigningIn = false
     @Published var region: TeslaRegion
@@ -19,6 +20,7 @@ final class TeslaOneAppModel: ObservableObject {
         let loaded = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
         snapshot = loaded
         layout = TeslaOneLayoutStore.reconciled(with: loaded)
+        paints = TeslaOneAppearanceStore.load()
         region = TeslaCredentials.region
         isConnected = TeslaCredentials.isConnected
     }
@@ -47,6 +49,15 @@ final class TeslaOneAppModel: ObservableObject {
     func moveProducts(from source: IndexSet, to destination: Int) {
         TeslaOneLayoutStore.move(from: source, to: destination, snapshot: snapshot)
         layout = TeslaOneLayoutStore.load()
+    }
+
+    func paint(for vehicleID: String) -> TeslaCardPaint {
+        paints[vehicleID] ?? .auto
+    }
+
+    func setPaint(_ paint: TeslaCardPaint, for vehicleID: String) {
+        TeslaOneAppearanceStore.setPaint(paint, for: vehicleID)
+        paints = TeslaOneAppearanceStore.load()
     }
 
     func startSignIn() {

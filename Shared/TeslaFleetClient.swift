@@ -89,17 +89,19 @@ struct TeslaFleetClient {
                 latitude: cached?.latitude,
                 longitude: cached?.longitude,
                 locationName: cached?.locationName,
+                exteriorColor: cached?.exteriorColor,
                 updatedAt: Date()
             )
         }
 
-        let endpoints = "charge_state;climate_state;drive_state;location_data;vehicle_state"
+        let endpoints = "charge_state;climate_state;drive_state;location_data;vehicle_config;vehicle_state"
             .addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "charge_state"
         let data = try await getJSON(path: "/api/1/vehicles/\(vin)/vehicle_data?endpoints=\(endpoints)")
         let body = data["response"] as? [String: Any] ?? [:]
         let charge = body["charge_state"] as? [String: Any] ?? [:]
         let climate = body["climate_state"] as? [String: Any] ?? [:]
         let vehicleState = body["vehicle_state"] as? [String: Any] ?? [:]
+        let vehicleConfig = body["vehicle_config"] as? [String: Any] ?? [:]
         let drive = body["drive_state"] as? [String: Any] ?? [:]
         let latitude = doubleValue(drive["latitude"]) ?? cached?.latitude
         let longitude = doubleValue(drive["longitude"]) ?? cached?.longitude
@@ -134,6 +136,7 @@ struct TeslaFleetClient {
             latitude: latitude,
             longitude: longitude,
             locationName: locationName,
+            exteriorColor: (vehicleConfig["exterior_color"] as? String) ?? cached?.exteriorColor,
             updatedAt: Date()
         )
     }
