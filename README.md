@@ -29,6 +29,7 @@ Until Tesla sign-in succeeds, the app shows a sign-in landing page. The widget s
 5. Open TeslaOne, tap **Sign in with Tesla**, and approve access on Tesla’s page. If TeslaOne was already signed in before commands were added, sign out and sign in again so the new scopes are granted.
 6. Open a car, tap **Add TeslaOne key**, and approve the key in the Tesla app. Commands need that virtual key on the car.
 7. Pull down on the dashboard to refresh.
+8. Tap **Edit** on the dashboard to hide products or drag cards into a new order. The same layout is used on the Home Screen widget.
 
 TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.
 
@@ -44,6 +45,8 @@ xbRLk8LdpfJ+CvVDidzaMrTvAq93aMHwaxBmuX09s8FKAh385NqvdqVebA==
 In the app, the landing page prompts for **Sign in with Tesla** when the account is signed out.
 
 Vehicle commands such as lock, climate, charging, and sentry are on the car page. Energy commands such as backup reserve, operation mode, and Storm Watch are on the solar page. Tesla requires signed vehicle commands, so TeslaOne signs those requests with its private key after the virtual key is added to the car.
+
+Each car card shows battery, range, location, and mileage. The battery bar is red from 0–10%, yellow from 10–20%, and green above 20%. Location comes from Tesla’s vehicle data and is reverse-geocoded on the phone. Mileage is the car’s odometer.
 
 ## Install on a device
 

@@ -1,3 +1,4 @@
+import CoreLocation
 import Foundation
 
 enum TeslaFleetError: LocalizedError {
@@ -84,16 +85,25 @@ struct TeslaFleetClient {
                 chargingPowerKW: nil,
                 minutesToFull: nil,
                 sentryOn: nil,
+                odometerMiles: cached?.odometerMiles,
+                latitude: cached?.latitude,
+                longitude: cached?.longitude,
+                locationName: cached?.locationName,
                 updatedAt: Date()
             )
         }
 
-        let data = try await getJSON(path: "/api/1/vehicles/\(vin)/vehicle_data")
+        let endpoints = "charge_state;climate_state;drive_state;location_data;vehicle_state"
+            .addingPercentEncoding(withAllowedCharacters: .alphanumerics) ?? "charge_state"
+        let data = try await getJSON(path: "/api/1/vehicles/\(vin)/vehicle_data?endpoints=\(endpoints)")
         let body = data["response"] as? [String: Any] ?? [:]
         let charge = body["charge_state"] as? [String: Any] ?? [:]
         let climate = body["climate_state"] as? [String: Any] ?? [:]
         let vehicleState = body["vehicle_state"] as? [String: Any] ?? [:]
         let drive = body["drive_state"] as? [String: Any] ?? [:]
+        let latitude = doubleValue(drive["latitude"]) ?? cached?.latitude
+        let longitude = doubleValue(drive["longitude"]) ?? cached?.longitude
+        let locationName = await placeName(latitude: latitude, longitude: longitude) ?? cached?.locationName
 
         let chargingState = (charge["charging_state"] as? String) ?? ""
         let shift = drive["shift_state"] as? String
@@ -120,8 +130,23 @@ struct TeslaFleetClient {
             chargingPowerKW: doubleValue(charge["charger_power"]),
             minutesToFull: intValue(charge["minutes_to_full_charge"]),
             sentryOn: vehicleState["sentry_mode"] as? Bool,
+            odometerMiles: intValue(vehicleState["odometer"]),
+            latitude: latitude,
+            longitude: longitude,
+            locationName: locationName,
             updatedAt: Date()
         )
+    }
+
+    private func placeName(latitude: Double?, longitude: Double?) async -> String? {
+        guard let latitude, let longitude else { return nil }
+        let geocoder = CLGeocoder()
+        let location = CLLocation(latitude: latitude, longitude: longitude)
+        guard let placemark = try? await geocoder.reverseGeocodeLocation(location).first else { return nil }
+        let city = placemark.locality ?? placemark.subLocality
+        let region = placemark.administrativeArea
+        if let city, let region { return "\(city), \(region)" }
+        return city ?? region ?? placemark.name
     }
 
     private func solarSnapshot(siteID: String, product: [String: Any], previous: TeslaOneSnapshot?) async throws -> SolarSnapshot {

@@ -19,6 +19,10 @@ enum SampleTeslaOne {
                     chargingPowerKW: 7.4,
                     minutesToFull: 38,
                     sentryOn: true,
+                    odometerMiles: 18420,
+                    latitude: 37.3318,
+                    longitude: -122.0312,
+                    locationName: "Cupertino, CA",
                     updatedAt: now
                 ),
                 VehicleSnapshot(
@@ -35,6 +39,10 @@ enum SampleTeslaOne {
                     chargingPowerKW: nil,
                     minutesToFull: nil,
                     sentryOn: false,
+                    odometerMiles: 27655,
+                    latitude: 37.3318,
+                    longitude: -122.0312,
+                    locationName: "Cupertino, CA",
                     updatedAt: now
                 ),
             ],

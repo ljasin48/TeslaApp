@@ -12,6 +12,7 @@ enum TeslaOneStore {
         if let data = try? encoder.encode(snapshot) {
             defaults.set(data, forKey: TeslaOneConfig.cacheKey)
         }
+        _ = TeslaOneLayoutStore.reconciled(with: snapshot)
         WidgetCenter.shared.reloadAllTimelines()
     }
 

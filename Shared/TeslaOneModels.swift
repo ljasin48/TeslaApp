@@ -39,6 +39,10 @@ struct VehicleSnapshot: Codable, Identifiable, Hashable {
     var chargingPowerKW: Double?
     var minutesToFull: Int?
     var sentryOn: Bool?
+    var odometerMiles: Int?
+    var latitude: Double?
+    var longitude: Double?
+    var locationName: String?
     var updatedAt: Date
 }
 
@@ -72,6 +76,20 @@ enum TeslaOneFormat {
     static func miles(_ value: Int?) -> String {
         guard let value else { return "—" }
         return "\(value) mi"
+    }
+
+    static func odometer(_ value: Int?) -> String {
+        guard let value else { return "—" }
+        let formatter = NumberFormatter()
+        formatter.numberStyle = .decimal
+        let miles = formatter.string(from: NSNumber(value: value)) ?? "\(value)"
+        return "\(miles) mi"
+    }
+
+    static func location(_ vehicle: VehicleSnapshot) -> String {
+        if let name = vehicle.locationName, !name.isEmpty { return name }
+        guard let latitude = vehicle.latitude, let longitude = vehicle.longitude else { return "—" }
+        return String(format: "%.4f, %.4f", latitude, longitude)
     }
 
     static func kilowatts(_ value: Double?) -> String {

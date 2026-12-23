@@ -4,6 +4,7 @@ import SwiftUI
 @MainActor
 final class TeslaOneAppModel: ObservableObject {
     @Published var snapshot: TeslaOneSnapshot
+    @Published var layout: TeslaOneLayout
     @Published var isRefreshing = false
     @Published var isSigningIn = false
     @Published var region: TeslaRegion
@@ -15,7 +16,9 @@ final class TeslaOneAppModel: ObservableObject {
 
     init() {
         TeslaCredentials.prepare()
-        snapshot = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
+        let loaded = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
+        snapshot = loaded
+        layout = TeslaOneLayoutStore.reconciled(with: loaded)
         region = TeslaCredentials.region
         isConnected = TeslaCredentials.isConnected
     }
@@ -23,8 +26,27 @@ final class TeslaOneAppModel: ObservableObject {
     func refresh() async {
         isRefreshing = true
         snapshot = await TeslaOneFetcher.shared.refresh()
+        layout = TeslaOneLayoutStore.reconciled(with: snapshot)
         isConnected = TeslaCredentials.isConnected
         isRefreshing = false
+    }
+
+    var visibleProducts: [TeslaOneProduct] {
+        TeslaOneLayoutStore.products(from: snapshot)
+    }
+
+    var allProducts: [TeslaOneProduct] {
+        TeslaOneLayoutStore.products(from: snapshot, includeHidden: true)
+    }
+
+    func setProductHidden(_ id: String, hidden: Bool) {
+        TeslaOneLayoutStore.setHidden(id, hidden: hidden)
+        layout = TeslaOneLayoutStore.load()
+    }
+
+    func moveProducts(from source: IndexSet, to destination: Int) {
+        TeslaOneLayoutStore.move(from: source, to: destination, snapshot: snapshot)
+        layout = TeslaOneLayoutStore.load()
     }
 
     func startSignIn() {

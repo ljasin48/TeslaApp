@@ -10,14 +10,16 @@ struct TeslaOneDashboardView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: compact ? 8 : 12) {
             header
-            ForEach(snapshot.vehicles) { vehicle in
-                VehicleRowView(vehicle: vehicle, compact: compact)
+            ForEach(TeslaOneLayoutStore.products(from: snapshot)) { product in
+                switch product {
+                case .vehicle(let vehicle):
+                    VehicleRowView(vehicle: vehicle, compact: compact)
+                case .solar(let site):
+                    SolarRowView(site: site, compact: compact)
+                }
             }
-            ForEach(snapshot.solar) { site in
-                SolarRowView(site: site, compact: compact)
-            }
-            if snapshot.vehicles.isEmpty && snapshot.solar.isEmpty {
-                Text("No Tesla products to show.")
+            if TeslaOneLayoutStore.products(from: snapshot).isEmpty {
+                Text(snapshot.vehicles.isEmpty && snapshot.solar.isEmpty ? "No Tesla products to show." : "All products are hidden.")
                     .font(.subheadline)
                     .foregroundStyle(TeslaOneTheme.muted)
             }
@@ -84,6 +86,14 @@ struct VehicleRowView: View {
                     .foregroundStyle(TeslaOneTheme.muted)
             }
             batteryBar
+            HStack(spacing: 12) {
+                Text(TeslaOneFormat.location(vehicle))
+                    .lineLimit(1)
+                Spacer(minLength: 8)
+                Text(TeslaOneFormat.odometer(vehicle.odometerMiles))
+            }
+            .font(.caption)
+            .foregroundStyle(TeslaOneTheme.muted)
             if !compact {
                 HStack(spacing: 12) {
                     Text(vehicle.model)
@@ -109,7 +119,7 @@ struct VehicleRowView: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Color.white.opacity(0.12))
                 Capsule()
-                    .fill(vehicle.activity == .charging ? TeslaOneTheme.charge : TeslaOneTheme.accent)
+                    .fill(TeslaOneTheme.batteryBar(vehicle.batteryPercent))
                     .frame(width: max(6, proxy.size.width * fraction))
             }
         }

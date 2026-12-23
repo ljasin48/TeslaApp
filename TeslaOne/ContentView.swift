@@ -3,6 +3,7 @@ import SwiftUI
 struct ContentView: View {
     @EnvironmentObject private var model: TeslaOneAppModel
     @Environment(\.scenePhase) private var scenePhase
+    @State private var isEditingLayout = false
 
     var body: some View {
         NavigationStack {
@@ -22,6 +23,13 @@ struct ContentView: View {
                 SolarDetailView(siteID: site.id)
             }
             .toolbar {
+                if model.isConnected {
+                    ToolbarItem(placement: .topBarLeading) {
+                        Button(isEditingLayout ? "Done" : "Edit") {
+                            isEditingLayout.toggle()
+                        }
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     NavigationLink {
                         SettingsView()
@@ -59,6 +67,21 @@ struct ContentView: View {
     }
 
     private var dashboard: some View {
+        Group {
+            if isEditingLayout {
+                layoutEditor
+            } else {
+                productList
+            }
+        }
+        .overlay {
+            if model.isRefreshing && model.snapshot.vehicles.isEmpty {
+                ProgressView()
+            }
+        }
+    }
+
+    private var productList: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 if let message = model.snapshot.statusMessage {
@@ -70,22 +93,23 @@ struct ContentView: View {
                         .background(TeslaOneTheme.card, in: RoundedRectangle(cornerRadius: 12, style: .continuous))
                 }
 
-                ForEach(model.snapshot.vehicles) { vehicle in
-                    NavigationLink(value: vehicle) {
-                        VehicleRowView(vehicle: vehicle, compact: false)
+                ForEach(model.visibleProducts) { product in
+                    switch product {
+                    case .vehicle(let vehicle):
+                        NavigationLink(value: vehicle) {
+                            VehicleRowView(vehicle: vehicle, compact: false)
+                        }
+                        .buttonStyle(.plain)
+                    case .solar(let site):
+                        NavigationLink(value: site) {
+                            SolarRowView(site: site, compact: false)
+                        }
+                        .buttonStyle(.plain)
                     }
-                    .buttonStyle(.plain)
                 }
 
-                ForEach(model.snapshot.solar) { site in
-                    NavigationLink(value: site) {
-                        SolarRowView(site: site, compact: false)
-                    }
-                    .buttonStyle(.plain)
-                }
-
-                if model.snapshot.vehicles.isEmpty && model.snapshot.solar.isEmpty {
-                    Text("No Tesla products yet.")
+                if model.visibleProducts.isEmpty {
+                    Text(model.allProducts.isEmpty ? "No Tesla products yet." : "All products are hidden. Tap Edit to show them.")
                         .foregroundStyle(TeslaOneTheme.muted)
                 }
             }
@@ -94,11 +118,40 @@ struct ContentView: View {
         .refreshable {
             await model.refresh()
         }
-        .overlay {
-            if model.isRefreshing && model.snapshot.vehicles.isEmpty {
-                ProgressView()
+    }
+
+    private var layoutEditor: some View {
+        List {
+            Section {
+                ForEach(model.allProducts) { product in
+                    HStack {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(product.name)
+                                .foregroundStyle(.white)
+                            Text(product.kindLabel)
+                                .font(.caption)
+                                .foregroundStyle(TeslaOneTheme.muted)
+                        }
+                        Spacer()
+                        Toggle("Show", isOn: Binding(
+                            get: { !model.layout.isHidden(product.id) },
+                            set: { model.setProductHidden(product.id, hidden: !$0) }
+                        ))
+                        .labelsHidden()
+                        .tint(TeslaOneTheme.charge)
+                    }
+                    .listRowBackground(TeslaOneTheme.card)
+                }
+                .onMove { source, destination in
+                    model.moveProducts(from: source, to: destination)
+                }
+            } footer: {
+                Text("Drag to rearrange. Hidden products stay off the dashboard and the widget.")
+                    .foregroundStyle(TeslaOneTheme.muted)
             }
         }
+        .scrollContentBackground(.hidden)
+        .environment(\.editMode, .constant(.active))
     }
 }
 
@@ -147,6 +200,8 @@ struct VehicleDetailView: View {
                 Section(vehicle.model) {
                     labeled("Battery", TeslaOneFormat.percent(vehicle.batteryPercent))
                     labeled("Range", TeslaOneFormat.miles(vehicle.rangeMiles))
+                    labeled("Mileage", TeslaOneFormat.odometer(vehicle.odometerMiles))
+                    labeled("Location", TeslaOneFormat.location(vehicle))
                     labeled("Status", vehicle.activity.label)
                     labeled("Lock", TeslaOneFormat.lock(vehicle.locked))
                     labeled("Climate", vehicle.climateOn == true ? "On" : vehicle.climateOn == false ? "Off" : "—")
@@ -309,6 +364,19 @@ struct SettingsView: View {
 
     var body: some View {
         Form {
+            if model.isConnected {
+                Section("Dashboard") {
+                    ForEach(model.allProducts) { product in
+                        Toggle(product.name, isOn: Binding(
+                            get: { !model.layout.isHidden(product.id) },
+                            set: { model.setProductHidden(product.id, hidden: !$0) }
+                        ))
+                    }
+                    .onMove { source, destination in
+                        model.moveProducts(from: source, to: destination)
+                    }
+                }
+            }
             Section("Tesla") {
                 LabeledContent("Status", value: model.isConnected ? "Connected" : "Signed out")
                 Picker("Region", selection: $model.region) {
@@ -332,6 +400,11 @@ struct SettingsView: View {
             }
         }
         .navigationTitle("Settings")
+        .toolbar {
+            if model.isConnected && !model.allProducts.isEmpty {
+                EditButton()
+            }
+        }
     }
 }
 
