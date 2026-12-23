@@ -164,9 +164,6 @@ struct SettingsView: View {
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                 SecureField("Client secret", text: $model.clientSecretDraft)
-                TextField("Public key domain", text: $model.originDraft)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
                 Button("Save app credentials") {
                     model.saveAppCredentials()
                 }
@@ -175,6 +172,11 @@ struct SettingsView: View {
                     model.startSignIn()
                 }
                 .disabled(!model.hasAppCredentials || model.isSigningIn)
+                if model.isConnected {
+                    Button("Register with Tesla") {
+                        Task { await model.registerPartner() }
+                    }
+                }
                 if let message = model.authMessage {
                     Text(message)
                         .font(.footnote)
@@ -185,6 +187,15 @@ struct SettingsView: View {
                         Task { await model.disconnect() }
                     }
                 }
+            }
+            Section("Public key") {
+                Text("TeslaOne hosts its public key at this address. On the Tesla developer app, set Allowed Origin to https://ljasin48.github.io.")
+                Text(TeslaOneConfig.publicKeyURL.absoluteString)
+                    .font(.footnote.monospaced())
+                    .textSelection(.enabled)
+                Text(model.publicKeyPEM)
+                    .font(.footnote.monospaced())
+                    .textSelection(.enabled)
             }
             Section("Redirect URI") {
                 Text(TeslaOneConfig.redirectURI)

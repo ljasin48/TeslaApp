@@ -16,14 +16,17 @@ Until Tesla sign-in succeeds, the app and widget show labeled sample data for tw
 ## Live Tesla data
 
 1. Create a Fleet API app at [developer.tesla.com](https://developer.tesla.com/). Use **Authorization Code and Machine-to-Machine**.
-2. Keep the public-key origin you already use, such as `https://fleetkey.net`.
+2. Set **Allowed Origin URL(s)** to `https://ljasin48.github.io`. TeslaOne hosts its public key at:
+
+   `https://ljasin48.github.io/.well-known/appspecific/com.tesla.3p.public-key.pem`
+
 3. Add TeslaOne’s redirect URI to **Allowed Redirect URI(s)**:
 
    `http://localhost:8742/teslaone/oauth/callback`
 
    Leave `https://my.home-assistant.io/redirect/oauth` in place if Home Assistant still uses this developer app.
 4. Enable at least Vehicle Information, Energy Product Information, and the refresh-token / offline access scope if the portal lists it.
-5. In TeslaOne Settings, paste the Client ID and Client Secret, confirm the public key domain, then tap **Sign in with Tesla**.
+5. In TeslaOne Settings, paste the Client ID and Client Secret, then tap **Sign in with Tesla**.
 6. Pull down on the dashboard to refresh.
 
 TeslaOne opens Tesla’s login page, intercepts the localhost callback, exchanges the code, stores the access and refresh tokens in the Keychain, and refreshes the access token automatically. The widget reads the last snapshot the app saved. Refreshing the widget does not wake a sleeping car. Tesla’s personal developer credit is $10 a month; streaming and cached reads are the cheap path, and waking cars is the expensive one.

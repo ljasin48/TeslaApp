@@ -9,7 +9,7 @@ final class TeslaOneAppModel: ObservableObject {
     @Published var tokenDraft = ""
     @Published var clientIDDraft = TeslaCredentials.clientID ?? ""
     @Published var clientSecretDraft = TeslaCredentials.clientSecret ?? ""
-    @Published var originDraft = TeslaCredentials.originDomain
+    @Published var publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
     @Published var region: TeslaRegion
     @Published var isConnected: Bool
     @Published var signInSession: TeslaOAuthSession?
@@ -19,6 +19,7 @@ final class TeslaOneAppModel: ObservableObject {
         snapshot = TeslaOneStore.load() ?? SampleTeslaOne.snapshot()
         region = TeslaCredentials.region
         isConnected = TeslaCredentials.isConnected
+        publicKeyPEM = TeslaPartnerKey.publicKeyPEM()
     }
 
     var hasAppCredentials: Bool {
@@ -37,8 +38,6 @@ final class TeslaOneAppModel: ObservableObject {
         TeslaCredentials.region = region
         TeslaCredentials.clientID = clientIDDraft
         TeslaCredentials.clientSecret = clientSecretDraft
-        TeslaCredentials.originDomain = originDraft
-        originDraft = TeslaCredentials.originDomain
         authMessage = nil
     }
 
@@ -93,5 +92,16 @@ final class TeslaOneAppModel: ObservableObject {
         isConnected = false
         authMessage = nil
         await refresh()
+    }
+
+    func registerPartner() async {
+        saveAppCredentials()
+        do {
+            try await TeslaOAuth.registerPartner(region: region)
+            authMessage = "Tesla partner registration succeeded."
+            await refresh()
+        } catch {
+            authMessage = error.localizedDescription
+        }
     }
 }

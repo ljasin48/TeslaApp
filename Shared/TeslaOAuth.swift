@@ -148,7 +148,8 @@ enum TeslaOAuth {
             "audience": region.baseURL.absoluteString,
             "scope": TeslaOneConfig.oauthScopes,
         ])
-        let domain = TeslaCredentials.originDomain
+        TeslaPartnerKey.prepare()
+        try await TeslaPartnerKey.ensureHosted()
         guard let url = URL(string: "/api/1/partner_accounts", relativeTo: region.baseURL) else {
             throw TeslaOAuthError.partnerRegister("Could not build the Tesla partner registration URL.")
         }
@@ -157,7 +158,7 @@ enum TeslaOAuth {
         request.setValue("Bearer \(partner.accessToken)", forHTTPHeaderField: "Authorization")
         request.setValue("application/json", forHTTPHeaderField: "Content-Type")
         request.setValue("application/json", forHTTPHeaderField: "Accept")
-        request.httpBody = try JSONSerialization.data(withJSONObject: ["domain": domain])
+        request.httpBody = try JSONSerialization.data(withJSONObject: ["domain": TeslaOneConfig.partnerDomain])
         let (data, response) = try await URLSession.shared.data(for: request)
         let status = (response as? HTTPURLResponse)?.statusCode ?? 0
         if (200..<300).contains(status) { return }

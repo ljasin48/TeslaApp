@@ -9,16 +9,21 @@ enum TeslaOneConfig {
     static let expiryAccount = "tesla.expiresAt"
     static let clientIDAccount = "tesla.clientID"
     static let clientSecretAccount = "tesla.clientSecret"
-    static let originAccount = "tesla.originDomain"
+    static let privateKeyAccount = "tesla.partnerPrivateKey"
     static let regionAccount = "tesla.region"
 
     /// Dedicated TeslaOne OAuth callback. Register this exact URI on the Tesla developer app.
     /// Tesla accepts localhost over HTTP. The sign-in view intercepts the redirect; nothing needs to listen on the phone.
     static let redirectURI = "http://localhost:8742/teslaone/oauth/callback"
-    static let defaultOriginDomain = "fleetkey.net"
+    static let partnerDomain = "ljasin48.github.io"
+    static let publicKeyPath = "/.well-known/appspecific/com.tesla.3p.public-key.pem"
     static let oauthScopes = "openid offline_access vehicle_device_data energy_device_data"
     static let authorizeURL = URL(string: "https://auth.tesla.com/oauth2/v3/authorize")!
     static let tokenURL = URL(string: "https://fleet-auth.prd.vn.cloud.tesla.com/oauth2/v3/token")!
+
+    static var publicKeyURL: URL {
+        URL(string: "https://\(partnerDomain)\(publicKeyPath)")!
+    }
 }
 
 enum TeslaRegion: String, CaseIterable, Identifiable, Codable {

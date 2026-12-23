@@ -36,19 +36,9 @@ enum TeslaCredentials {
         set { store(newValue, account: TeslaOneConfig.clientSecretAccount) }
     }
 
-    static var originDomain: String {
-        get { nonempty(KeychainStore.get(account: TeslaOneConfig.originAccount)) ?? TeslaOneConfig.defaultOriginDomain }
-        set {
-            let trimmed = newValue.trimmingCharacters(in: .whitespacesAndNewlines)
-                .replacingOccurrences(of: "https://", with: "")
-                .replacingOccurrences(of: "http://", with: "")
-                .trimmingCharacters(in: CharacterSet(charactersIn: "/"))
-            if trimmed.isEmpty {
-                KeychainStore.delete(account: TeslaOneConfig.originAccount)
-            } else {
-                KeychainStore.set(trimmed, account: TeslaOneConfig.originAccount)
-            }
-        }
+    static var partnerPrivateKeyPEM: String? {
+        get { nonempty(KeychainStore.get(account: TeslaOneConfig.privateKeyAccount)) }
+        set { store(newValue, account: TeslaOneConfig.privateKeyAccount) }
     }
 
     static var region: TeslaRegion {
